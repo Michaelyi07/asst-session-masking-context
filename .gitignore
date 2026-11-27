@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+delivery_brief.md
+.pytest_cache/
+evidence/
