@@ -1,10 +1,10 @@
 # VERIFICATION — real commands and raw outputs
 # (machine-local path prefixes replaced with <repo-root>/<site-packages> for sanitization;
 #  outputs are otherwise verbatim)
-# generated 2026-11-28T03:11:10
+# generated 2026-11-28T06:54:08
 # OS: Windows-10-10.0.19045-SP0 | Python: 3.13.14
 
-$ python -m pip install -q -r requirements.txt fakeredis
+$ python -m pip install -q -r requirements.txt
 # dependency install
 
 [notice] A new release of pip is available: 26.1.2 -> 26.3
@@ -54,7 +54,7 @@ tests/test_title.py::test_title_is_first_30_chars PASSED                 [ 92%]
 tests/test_title.py::test_title_display_backfill PASSED                  [ 96%]
 tests/test_title.py::test_title_truncation_never_splits_token PASSED     [100%]
 
-============================= 26 passed in 0.35s ==============================
+============================= 26 passed in 0.14s ==============================
 <site-packages>\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 

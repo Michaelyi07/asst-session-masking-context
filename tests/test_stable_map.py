@@ -59,11 +59,11 @@ def test_conversation_id_strictly_validated():
     charset) BEFORE any Redis key is built — no key injection via ':' or
     newlines in a malformed frontend-supplied id."""
     import pytest
-    import fakeredis
     from app.masking.service import MaskingService
     from app.masking.session_map import SessionMapStore
     from app.pipeline import AssistantPipeline, ConversationIdError
-    store = SessionMapStore(redis_client=fakeredis.FakeStrictRedis())
+    from tests.mini_redis import MiniRedis
+    store = SessionMapStore(redis_client=MiniRedis())
     svc = MaskingService(store)
     pl = AssistantPipeline(svc)
     for bad in ["a:b", "line1\nline2", "", "x" * 65, "空格 id"]:

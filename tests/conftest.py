@@ -1,4 +1,4 @@
-"""Shared fixtures: fakeredis-backed store, masking service, pipeline, IAM stub,
+"""Shared fixtures: in-memory-Redis-backed store, masking service, pipeline, IAM stub,
 read-only tool stub, and the AC-1 detection regexes (deliberately broader than
 the masking patterns so a masking miss cannot slip through)."""
 from __future__ import annotations
@@ -7,7 +7,6 @@ import json
 import pathlib
 import sys
 
-import fakeredis
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -17,13 +16,14 @@ from app.gateway.stub import ModelGatewayStub
 from app.masking.service import MaskingService
 from app.masking.session_map import SessionMapStore
 from app.pipeline import AssistantPipeline  # noqa: E402
+from tests.mini_redis import MiniRedis
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "fictional_inputs.json"
 
 
 @pytest.fixture()
 def store():
-    return SessionMapStore(redis_client=fakeredis.FakeStrictRedis())
+    return SessionMapStore(redis_client=MiniRedis())
 
 
 @pytest.fixture()

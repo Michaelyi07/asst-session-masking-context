@@ -44,12 +44,12 @@ tests/                      25 pytest tests covering AC-1..AC-4 + edges
 ## Quick start
 
 ```bash
-pip install -r requirements.txt   # pytest, redis, fakeredis
+pip install -r requirements.txt   # pytest, redis
 pytest                            # 25 passed
 ```
 
 Environment: Python 3.11+ (verified on 3.13). No PostgreSQL required for the
-tests (no DB writes in this component). Tests use fakeredis; production wiring
+tests (no DB writes in this component). Tests use a committed in-memory Redis emulation (tests/mini_redis.py); production wiring
 is one environment variable.
 
 ## Integration points (per the order's stub/mock clause)
