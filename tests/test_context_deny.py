@@ -122,6 +122,6 @@ def test_summary_phone_straddling_800_boundary_never_leaks(pipeline):
                                user_id="u1", iam=iam,
                                summary_tool=lambda t, o: long_summary)
     section = res["model_request"]["body"]["system_prompt_context"]
-    assert count_hits(section) == {"phone_mobile": 0, "email": 0, "id_card": 0}
+    assert all(v == 0 for v in count_hits(section).values())
     assert "19900" not in section, "partial PII fragment leaked at the truncation boundary"
     assert section.count("【") == section.count("】"), "unterminated placeholder in section"

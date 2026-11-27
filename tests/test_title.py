@@ -14,7 +14,7 @@ def test_title_has_no_raw_phone_and_keeps_token(pipeline):
     res = pipeline.handle_turn(
         "conv_title", f"帮我联系 19900001234 的张三，问一下下周的活动安排和场地报价。")
     title = res["title_masked"]
-    assert count_hits(title) == {"phone_mobile": 0, "email": 0, "id_card": 0}
+    assert all(v == 0 for v in count_hits(title).values())
     assert "19900001234" not in title
     assert "【手机号" in title, "masked token must survive in the stored title"
 

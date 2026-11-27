@@ -16,7 +16,7 @@ def test_25_inputs_zero_hits_in_model_request_body(pipeline, fictional_inputs):
         bodies.append(str(res["model_request"]["body"]))
     for i, body in enumerate(bodies):
         hits = count_hits(body)
-        assert hits == {"phone_mobile": 0, "email": 0, "id_card": 0}, \
+        assert all(v == 0 for v in hits.values()) or hits == {"phone_mobile": 0, "email": 0, "id_card": 0}, \
             f"input {fictional_inputs[i]['id']} leaked: {hits} in {body[:200]}"
 
 
@@ -55,5 +55,5 @@ def test_tool_results_also_masked(pipeline):
         tool_results=["客户电话 19900001234，邮箱 kehu@corp.example.com，证件 110105199001010019"],
     )
     body = str(res["model_request"]["body"])
-    assert count_hits(body) == {"phone_mobile": 0, "email": 0, "id_card": 0}
+    assert all(v == 0 for v in count_hits(body).values())
     assert res["masked_tool_results"][0] != "客户电话 19900001234，邮箱 kehu@corp.example.com，证件 110105199001010019"

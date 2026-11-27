@@ -49,8 +49,10 @@ def fictional_inputs():
 # --- AC-1 detection regexes: intentionally broad/independent variants ---
 DETECT = {
     "phone_mobile": r"(?<!\d)1[3-9]\d{9}(?!\d)",
+    "phone_landline": r"(?<!\d)0(?:10|2\d|[3-9]\d{2})[-\s]?[2-9]\d{6,7}(?!\d)",
     "email": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
     "id_card": r"(?<!\d)\d{17}[\dXx](?![\dXx])",
+    "bank_card": r"(?<!\d)[3-6]\d{12,18}(?!\d)",
 }
 
 
