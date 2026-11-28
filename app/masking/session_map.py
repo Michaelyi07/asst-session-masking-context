@@ -9,7 +9,7 @@ Storage layout (per conversation):
 Both keys get TTL 86400s refreshed on every write.
 
 Production: point REDIS_URL env var at the real Redis (S2-IAM/S5-GW deployment).
-Tests: fakeredis via `store=SessionMapStore(redis_client=fakeredis.FakeStrictRedis())`.
+Tests: offline via committed `tests/mini_redis.py` -> `store=SessionMapStore(redis_client=MiniRedis())`.
 The connection point for the real deployment is this class only.
 """
 from __future__ import annotations
